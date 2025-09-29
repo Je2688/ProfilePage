@@ -1,1 +1,148 @@
+import React, { useState } from "react";
+
+// Single-file React component. Uses Tailwind classes for styling.
+// Copy this file into a React app (Create React App, Next.js page, etc.) and it will render.
+
+export default function JettSchedule() {
+  const [showWeekend, setShowWeekend] = useState(true);
+
+  const schedule = {
+    Monday: [
+      ["7:00 – 7:45 AM", "Wake up, breakfast, get ready for school"],
+      ["8:15 AM – 4:30 PM", "School"],
+      ["4:45 – 5:45 PM", "Homework"],
+      ["5:45 – 6:30 PM", "Dinner with family"],
+      ["6:30 – 9:00 PM", "Free time (video games, friends, relaxing)"],
+      ["9:00 – 9:30 PM", "Light reading / prep for bed"],
+      ["9:30 PM", "Bedtime"]
+    ],
+    Tuesday: [
+      ["7:00 – 7:45 AM", "Wake up, breakfast, get ready for school"],
+      ["8:15 AM – 4:30 PM", "School"],
+      ["4:45 – 6:15 PM", "Homework"],
+      ["6:15 – 7:00 PM", "Dinner"],
+      ["7:30 – 9:30 PM", "Hockey Practice (Max Pro)"],
+      ["9:45 – 10:15 PM", "Quick shower, snack, wind down"],
+      ["10:15 PM", "Bedtime"]
+    ],
+    Wednesday: [
+      ["7:00 – 7:45 AM", "Morning routine"],
+      ["8:15 AM – 4:30 PM", "School"],
+      ["4:45 – 5:30 PM", "Homework"],
+      ["5:30 – 6:00 PM", "Dinner"],
+      ["6:00 – 7:00 PM", "Hockey Practice (Boston Jr. Eagles)"],
+      ["7:15 – 8:15 PM", "Extra homework or free time"],
+      ["8:15 – 9:00 PM", "Chill time (TV, reading, games)"],
+      ["9:00 – 9:30 PM", "Wind down"],
+      ["9:30 PM", "Bedtime"]
+    ],
+    Thursday: [
+      ["7:00 – 7:45 AM", "Morning routine"],
+      ["8:15 AM – 4:30 PM", "School"],
+      ["4:45 – 6:45 PM", "Homework + dinner"],
+      ["7:30 – 9:30 PM", "Hockey Practice (Max Pro)"],
+      ["9:45 – 10:15 PM", "Shower, light snack, wind down"],
+      ["10:15 PM", "Bedtime"]
+    ],
+    Friday: [
+      ["7:00 – 7:45 AM", "Morning routine"],
+      ["8:15 AM – 4:30 PM", "School"],
+      ["4:45 – 6:00 PM", "Homework"],
+      ["6:20 – 7:20 PM", "Hockey Practice (Boston Jr. Eagles)"],
+      ["7:30 – 8:15 PM", "Dinner"],
+      ["8:15 – 9:30 PM", "Free time (it’s Friday night!)"],
+      ["9:30 – 10:00 PM", "Chill / prep for bed"],
+      ["10:00 PM", "Bedtime"]
+    ]
+  };
+
+  const weekend = [
+    ["Saturday", [
+      ["8:00 – 9:00 AM", "Sleep in a bit, breakfast"],
+      ["9:00 AM – 12:00 PM", "Optional practice, games, or family time"],
+      ["12:00 – 1:00 PM", "Lunch"],
+      ["1:00 – 4:00 PM", "Free time / hobbies"],
+      ["4:00 – 6:00 PM", "Homework catch-up or project time"],
+      ["6:00 – 9:00 PM", "Family time / friends / relaxed evening"]
+    ]],
+    ["Sunday", [
+      ["8:00 – 9:00 AM", "Wake up, breakfast"],
+      ["9:00 AM – 12:00 PM", "Rest, light activity, or extra practice"],
+      ["12:00 – 1:00 PM", "Lunch"],
+      ["1:00 – 4:00 PM", "Prepare for the week: pack bag, set out uniform"],
+      ["4:00 – 6:00 PM", "Final homework review, reading"],
+      ["6:00 – 9:00 PM", "Family dinner, wind down early for Monday"]
+    ]]
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-sky-50 to-white p-6">
+      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6">
+        <header className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-800">
+              Jett Matthew Brumm
+            </h1>
+            <p className="text-sm text-slate-500">Weekly schedule — school, hockey, homework & free time</p>
+          </div>
+          <div className="text-right">
+            <button
+              onClick={() => navigator.clipboard && navigator.clipboard.writeText(window.location.href)}
+              className="px-3 py-1 rounded-md border text-sm mr-2"
+            >
+              Share
+            </button>
+            <button
+              onClick={() => setShowWeekend(!showWeekend)}
+              className="px-3 py-1 rounded-md bg-sky-600 text-white text-sm"
+            >
+              {showWeekend ? 'Hide Weekend' : 'Show Weekend'}
+            </button>
+          </div>
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {Object.entries(schedule).map(([day, items]) => (
+            <article key={day} className="border rounded-xl p-4">
+              <h2 className="font-semibold text-lg text-slate-700 mb-2">{day}</h2>
+              <ul className="space-y-2">
+                {items.map(([time, desc], i) => (
+                  <li key={i} className="flex items-start">
+                    <div className="w-32 text-sky-700 font-mono text-sm">{time}</div>
+                    <div className="text-slate-600">{desc}</div>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+
+          {showWeekend && (
+            <div className="md:col-span-2 border rounded-xl p-4">
+              <h2 className="font-semibold text-lg text-slate-700 mb-2">Weekend (Suggested)</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {weekend.map(([day, items]) => (
+                  <div key={day}>
+                    <h3 className="font-medium text-sky-700">{day}</h3>
+                    <ul className="mt-2 space-y-2">
+                      {items.map(([time, desc], i) => (
+                        <li key={i} className="flex">
+                          <div className="w-32 font-mono text-sm">{time}</div>
+                          <div className="text-slate-600">{desc}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <footer className="mt-6 text-sm text-slate-500">
+          Tips: Adjust homework blocks based on how much work Jett has each day. On hockey days, shorter homework sessions before practice and a quick review after practice work well.
+        </footer>
+      </div>
+    </div>
+  );
+}
 
